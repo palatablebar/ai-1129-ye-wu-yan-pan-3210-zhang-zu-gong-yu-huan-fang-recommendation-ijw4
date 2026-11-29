@@ -1,9 +1,9 @@
-from hashlib import sha256
 from importlib import import_module
 from json import dumps, loads
 from pathlib import Path
 from typing import Any
 
+from .ids import run_id
 from .work_order import MODULES
 
 DATA = Path(__file__).resolve().parents[2] / 'sample_data' / 'cases.json'
@@ -31,7 +31,7 @@ def execute(case: dict, through: str | None = None, limit: int | None = None) ->
     decision = prior.get(next(reversed(MODULES)), {})
     ranked = decision.get('results', [])
     return {
-        'run_id': sha256(encoded.encode()).hexdigest()[:16],
+        'run_id': run_id(case),
         'case': case.get('name', '现场请求'),
         'query': query,
         'result_count': len(ranked),

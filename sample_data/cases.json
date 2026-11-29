@@ -598,5 +598,312 @@
       "C2-908": "30.00"
     },
     "top_up_limit": "1800"
+  },
+  "quote": {
+    "name": "沿用原报价，门岗停办原交接日后重算",
+    "query": "青照 电梯 朝南",
+    "as_of": "2026-11-29T12:30+08:00",
+    "tenant": {
+      "id": "L468",
+      "current_unit": "C1-407",
+      "people": 2,
+      "min_rooms": 2,
+      "areas": [
+        "青照"
+      ],
+      "rent_limit": "4900",
+      "earliest": "2026-12-07",
+      "latest": "2026-12-20",
+      "overlap_days": 0,
+      "wheelchair": true
+    },
+    "swap_volunteers": [
+      {
+        "id": "L391",
+        "current_unit": "C2-908",
+        "people": 1,
+        "min_rooms": 1,
+        "areas": [
+          "青照"
+        ],
+        "rent_limit": "3900",
+        "earliest": "2026-12-10",
+        "latest": "2026-12-22",
+        "overlap_days": 0,
+        "wheelchair": false
+      }
+    ],
+    "units": [
+      {
+        "id": "C1-407",
+        "title": "青照一座 407",
+        "zone": "青照",
+        "bedrooms": 2,
+        "capacity": 3,
+        "features": [
+          "电梯",
+          "内院"
+        ],
+        "accessible": true
+      },
+      {
+        "id": "C2-908",
+        "title": "青照二座 908",
+        "zone": "青照",
+        "bedrooms": 2,
+        "capacity": 3,
+        "features": [
+          "电梯",
+          "朝南"
+        ],
+        "accessible": true
+      },
+      {
+        "id": "C3-502",
+        "title": "青照三座 502",
+        "zone": "青照",
+        "bedrooms": 2,
+        "capacity": 2,
+        "features": [
+          "电梯",
+          "滨河"
+        ],
+        "accessible": true
+      },
+      {
+        "id": "M2-310",
+        "title": "南溪苑 310",
+        "zone": "南溪苑",
+        "bedrooms": 3,
+        "capacity": 4,
+        "features": [
+          "电梯",
+          "朝南"
+        ],
+        "accessible": true
+      },
+      {
+        "id": "C4-103",
+        "title": "青照四座 103",
+        "zone": "青照",
+        "bedrooms": 2,
+        "capacity": 3,
+        "features": [
+          "近门厅"
+        ],
+        "accessible": false
+      },
+      {
+        "id": "C8-201",
+        "title": "青照旧院 201",
+        "zone": "青照",
+        "bedrooms": 2,
+        "capacity": 2,
+        "features": [
+          "朝南"
+        ],
+        "accessible": true
+      }
+    ],
+    "leases": [
+      {
+        "unit": "C1-407",
+        "revision": 1,
+        "reported_at": "2026-11-12T16:00+08:00",
+        "tenant": "L468",
+        "ready_on": "2026-12-07",
+        "lease_through": "2026-12-21",
+        "rent": "3700",
+        "deposit": "4200"
+      },
+      {
+        "unit": "C2-908",
+        "revision": 1,
+        "reported_at": "2026-11-12T16:00+08:00",
+        "tenant": "L391",
+        "ready_on": "2026-12-09",
+        "lease_through": "2026-12-24",
+        "rent": "4500",
+        "deposit": "4500"
+      },
+      {
+        "unit": "C3-502",
+        "revision": 1,
+        "reported_at": "2026-11-12T16:00+08:00",
+        "tenant": null,
+        "ready_on": "2026-12-09",
+        "lease_through": null,
+        "rent": "3950",
+        "deposit": "4100"
+      },
+      {
+        "unit": "M2-310",
+        "revision": 1,
+        "reported_at": "2026-11-12T16:00+08:00",
+        "tenant": null,
+        "ready_on": "2026-12-16",
+        "lease_through": null,
+        "rent": "4650",
+        "deposit": "5100"
+      },
+      {
+        "unit": "C4-103",
+        "revision": 1,
+        "reported_at": "2026-11-12T16:00+08:00",
+        "tenant": null,
+        "ready_on": "2026-12-12",
+        "lease_through": null,
+        "rent": "3500",
+        "deposit": "3900"
+      },
+      {
+        "unit": "C8-201",
+        "revision": 1,
+        "reported_at": "2026-11-12T16:00+08:00",
+        "tenant": "L371",
+        "ready_on": "2026-12-15",
+        "lease_through": "2026-12-28",
+        "rent": "4090",
+        "deposit": "5100"
+      },
+      {
+        "unit": "C8-201",
+        "revision": 2,
+        "reported_at": "2026-12-01T11:00+08:00",
+        "tenant": null,
+        "ready_on": "2026-12-15",
+        "lease_through": null,
+        "rent": "4090",
+        "deposit": "5100"
+      }
+    ],
+    "closure_dates": {
+      "C2-908": [
+        [
+          "2026-12-10",
+          "2026-12-13"
+        ]
+      ],
+      "M2-310": [
+        [
+          "2026-12-16",
+          "2026-12-17"
+        ]
+      ]
+    },
+    "held_deposits": {
+      "C1-407": "150.00",
+      "C2-908": "30.00"
+    },
+    "top_up_limit": "1800",
+    "prior_quotes": [
+      {
+        "unit": "C2-908",
+        "move_day": "2026-12-13",
+        "top_up": "450.00",
+        "partner": "L391",
+        "quote_id": "Q-C2-1213",
+        "reschedule_fee_limit": "60"
+      },
+      {
+        "unit": "C3-502",
+        "move_day": "2026-12-09",
+        "top_up": "50.00",
+        "quote_id": "Q-C3-1209",
+        "truck": {
+          "booked": true,
+          "reschedule_fee_limit": "20"
+        }
+      }
+    ],
+    "handover_desk": {
+      "force_closed": [
+        "2026-12-13",
+        "2026-12-09"
+      ]
+    }
+  },
+  "reschedule": {
+    "name": "原日期可兑现，改约少付补差且不超改期费上限",
+    "query": "青照 电梯",
+    "as_of": "2027-01-20T12:00+08:00",
+    "tenant": {
+      "id": "L7",
+      "current_unit": "A1",
+      "people": 1,
+      "min_rooms": 1,
+      "areas": [
+        "青照"
+      ],
+      "rent_limit": "5000",
+      "earliest": "2027-02-26",
+      "latest": "2027-03-05",
+      "overlap_days": 1,
+      "wheelchair": false
+    },
+    "units": [
+      {
+        "id": "A1",
+        "title": "青照 A1",
+        "zone": "青照",
+        "bedrooms": 2,
+        "capacity": 2,
+        "features": [
+          "电梯"
+        ],
+        "accessible": true
+      },
+      {
+        "id": "B1",
+        "title": "青照 B1",
+        "zone": "青照",
+        "bedrooms": 2,
+        "capacity": 2,
+        "features": [
+          "电梯"
+        ],
+        "accessible": true
+      }
+    ],
+    "leases": [
+      {
+        "unit": "A1",
+        "revision": 1,
+        "reported_at": "2027-01-01T10:00+08:00",
+        "tenant": "L7",
+        "ready_on": "2027-01-01",
+        "lease_through": "2027-03-10",
+        "rent": "3700",
+        "deposit": "100"
+      },
+      {
+        "unit": "B1",
+        "revision": 1,
+        "reported_at": "2027-01-01T10:00+08:00",
+        "tenant": null,
+        "ready_on": "2027-01-01",
+        "lease_through": null,
+        "rent": "4000",
+        "deposit": "500"
+      }
+    ],
+    "held_deposits": {
+      "A1": "0",
+      "B1": "0"
+    },
+    "proration_days": "calendar",
+    "top_up_limit": "1800",
+    "prior_quotes": [
+      {
+        "unit": "B1",
+        "move_day": "2027-02-28",
+        "top_up": "532.14",
+        "quote_id": "Q-B1-0228",
+        "truck": {
+          "booked": true,
+          "reschedule_fee_limit": "5"
+        }
+      }
+    ]
   }
 }

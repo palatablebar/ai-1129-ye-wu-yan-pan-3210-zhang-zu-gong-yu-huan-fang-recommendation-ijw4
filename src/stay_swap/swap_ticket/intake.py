@@ -1,13 +1,51 @@
 import re
+from dataclasses import asdict
 from unicodedata import normalize
-from .contracts import Tenant
+from .contracts import Booking, Tenant
 
 
 def search_tokens(query):
     if not isinstance(query,str) or len(query)>500:
         raise ValueError("必须提供可检索的换房描述")
     parts=normalize("NFKC",query).casefold().replace("·"," ")
-    return tuple(dict.fromkeys(re.findall(r"[a-z0-9]+|[\u3400-\u9fff]+",parts)))
+    return tuple(dict.fromkeys(re.findall(r"[a-z0-9]+|[㐀-鿿]+",parts)))
+
+
+def quote_rows(case):
+    raw = case.get("prior_quotes")
+    if raw is None:
+        raw = case.get("prior_quote")
+    if raw is None:
+        raw = case.get("quotes")
+    if raw is None:
+        return []
+    if isinstance(raw, dict):
+        raw = [raw]
+    if not isinstance(raw, list):
+        raise ValueError("原报价须为对象或对象列表")
+    quotes, seen = [], set()
+    for position, row in enumerate(raw):
+        try:
+            quote = Booking.load(row)
+        except (KeyError, TypeError, ValueError) as error:
+            raise ValueError(f"原报价第 {position + 1} 条无法解析：{error}") from None
+        if quote.unit in seen:
+            raise ValueError("同一房源不能登记两份原报价")
+        seen.add(quote.unit)
+        quotes.append(quote)
+    return quotes
+
+
+def serialize_quote(quote):
+    row = asdict(quote)
+    row["move_day"] = quote.move_day.isoformat()
+    for field in ("top_up", "fee_limit"):
+        row[field] = str(row[field]) if row[field] is not None else None
+    return row
+
+
+def quoted_partner_ids(quotes):
+    return {quote.partner for quote in quotes if quote.partner is not None}
 
 
 def parties(case):

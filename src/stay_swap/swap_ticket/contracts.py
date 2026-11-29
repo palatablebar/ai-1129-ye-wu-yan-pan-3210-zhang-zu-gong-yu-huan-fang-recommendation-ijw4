@@ -36,6 +36,67 @@ def identifier(value, field):
 
 
 @dataclass(frozen=True)
+class Booking:
+    unit: str
+    move_day: date
+    top_up: Decimal | None
+    partner: str | None
+    quote_id: str | None
+    fee_limit: Decimal | None
+    truck_booked: bool | None
+
+    @classmethod
+    def load(cls, row):
+        if not isinstance(row, dict):
+            raise ValueError("原报价须为对象")
+        unit = identifier(first_value(row, ("unit", "unit_id", "flat", "room")), "原报价单元")
+        raw_day = first_value(row, ("move_day", "handover_day", "handover_date", "day", "date", "move_in"))
+        if isinstance(raw_day, dict):
+            raw_day = first_value(raw_day, ("move_day", "handover_day", "day", "date"))
+        try:
+            move_day = date.fromisoformat(raw_day)
+        except (TypeError, ValueError):
+            raise ValueError("原报价须包含可识别的交接日") from None
+        top_up = optional_money(first_value(row, ("top_up", "topup", "top_up_amount", "cash_due", "due", "supplement")),
+                                "原报价补差")
+        partner = first_value(row, ("partner", "partner_id", "swap_partner", "partner_tenant"))
+        if isinstance(partner, dict):
+            partner = first_value(partner, ("id", "tenant", "occupant"))
+        if partner is not None:
+            partner = identifier(partner, "原报价互换对方")
+        truck = row.get("truck") if isinstance(row.get("truck"), dict) else {}
+        booked = first_value(truck, ("booked", "reserved"))
+        if booked is not None and type(booked) is not bool:
+            raise ValueError("搬家车预订状态须为真或假")
+        fee_limit = optional_money(
+            first_value(row, ("reschedule_fee_limit", "change_fee_limit", "fee_cap", "truck_reschedule_fee_limit"))
+            or first_value(truck, ("reschedule_fee_limit", "change_fee_limit", "fee_cap", "fee_limit")),
+            "改期费上限")
+        if fee_limit is None and booked is False:
+            fee_limit = Decimal(0)
+        tag = first_value(row, ("quote_id", "quote_ref", "quote"))
+        if tag is not None:
+            if not isinstance(tag, str) or not tag.strip() or len(tag) > 48:
+                raise ValueError("原报价编号不合法")
+            tag = tag.strip()
+        return cls(unit, move_day, top_up, partner, tag, fee_limit, booked)
+
+
+def first_value(row, names):
+    for name in names:
+        if row.get(name) is not None:
+            return row[name]
+    return None
+
+
+def optional_money(raw, field):
+    try:
+        return currency(raw) if raw is not None else None
+    except (InvalidOperation, ValueError):
+        raise ValueError(f"{field}须为非负人民币元，最多两位小数") from None
+
+
+@dataclass(frozen=True)
 class Tenant:
     occupant: str
     residence: str

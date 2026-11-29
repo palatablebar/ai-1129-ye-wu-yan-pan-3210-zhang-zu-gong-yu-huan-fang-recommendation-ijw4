@@ -86,7 +86,8 @@ def download(case_key: str, kind: str, query: Annotated[str | None, Query(max_le
 def docs(request: Request):
     origin = str(request.base_url).rstrip('/')
     examples = [f'{PROJECT} · {ROLE}', '', 'OpenAPI     ' + origin + '/openapi.json', '']
-    for route in ('/healthz', '/api/cases', '/api/replay/normal', '/api/replay/edge', '/api/replay/empty'):
+    for route in ('/healthz', '/api/cases', '/api/replay/normal', '/api/replay/edge', '/api/replay/empty',
+                  '/api/replay/quote', '/api/replay/reschedule'):
         examples.append('GET         ' + origin + route)
     examples.extend(('', 'POST        ' + origin + '/api/run', '            完整案例 JSON', '', '业务模块'))
     examples.extend(f'GET         {origin}/api/module/{key}  {meta["label"]}' for key, meta in MODULES.items())

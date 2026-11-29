@@ -50,6 +50,20 @@ def bill_detail(handover, origin, billing_days):
               "yuan":str(prorate(origin["rent"],days,billing_days))}] if days else [])
 
 
+def day_ledgers(item, origin, target, holds, billing_days):
+    days=[]
+    for handover in item.get("viable_days") or [item["handover"]]:
+        try:
+            fees=preview(handover,origin,target,holds.get(origin["unit"],"0"),billing_days)
+            other=(preview({"overlap_days":0},target,origin,holds.get(target["unit"],"0"),billing_days).numbers()
+                   if item["partner"] else None)
+            days.append({"handover":handover,"financials":fees.numbers(),"partner_financials":other,
+                         "overlap_billing":bill_detail(handover,origin,billing_days)})
+        except (InvalidOperation, ValueError, TypeError) as error:
+            days.append({"handover":handover,"invalid":"DEPOSIT_LEDGER_INVALID","detail":str(error)})
+    return days
+
+
 def obligations(plans, current, contracts, holds, billing_days, rejected=None):
     output=[]
     origin=contracts.get(current["unit"])
@@ -61,11 +75,12 @@ def obligations(plans, current, contracts, holds, billing_days, rejected=None):
             other=(preview({"overlap_days":0},target,origin,holds.get(target["unit"],"0"),billing_days).numbers()
                    if swap else None)
             schedule=bill_detail(item["handover"],origin,billing_days)
+            days=day_ledgers(item,origin,target,holds,billing_days)
         except (InvalidOperation, ValueError, TypeError) as error:
             if rejected is None:
                 raise
             rejected.append({"id":item["id"],"title":item["title"],"reason":"DEPOSIT_LEDGER_INVALID","detail":str(error)})
             continue
         output.append({**item,"financials":fees.numbers(),"partner_financials":other,
-                       "monthly_rent":target["rent"],"overlap_billing":schedule})
+                       "monthly_rent":target["rent"],"overlap_billing":schedule,"day_options":days})
     return output

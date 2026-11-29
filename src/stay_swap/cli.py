@@ -8,22 +8,27 @@ from .pipeline import cases, execute, replay
 from .work_order import MODULES, PROJECT
 
 
+def case_keys():
+    return tuple(cases())
+
+
 def parser():
     root = argparse.ArgumentParser(description=PROJECT)
     commands = root.add_subparsers(dest='command', required=True)
+    keys = case_keys()
     commands.add_parser('cases', help='列出内置业务单据')
     commands.add_parser('modules', help='列出业务子包')
     again = commands.add_parser('replay', help='复盘业务单据')
-    again.add_argument('case', choices=('normal', 'edge', 'empty'))
+    again.add_argument('case', choices=keys)
     again.add_argument('--query', help='改写样例查询')
     again.add_argument('--limit', type=int, default=30)
     stage = commands.add_parser('inspect', help='检查处理阶段')
     stage.add_argument('module', choices=MODULES)
-    stage.add_argument('--case', choices=('normal', 'edge', 'empty'), default='normal')
+    stage.add_argument('--case', choices=keys, default='normal')
     request = commands.add_parser('run', help='执行本地 JSON 单据，- 表示标准输入')
     request.add_argument('file')
     export = commands.add_parser('export', help='导出候选或来源证据')
-    export.add_argument('case', choices=('normal', 'edge', 'empty'))
+    export.add_argument('case', choices=keys)
     export.add_argument('--format', choices=('csv', 'json', 'jsonl'), default='json')
     return root
 

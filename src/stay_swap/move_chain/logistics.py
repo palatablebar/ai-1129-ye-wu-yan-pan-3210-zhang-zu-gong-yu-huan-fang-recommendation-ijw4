@@ -43,7 +43,7 @@ def timetable(main, inventory, candidates, closures, handover_policy=None):
             continue
         if viable:
             qualified.append({**option,"handover":viable[0].paperwork(),"alternates":[day.paperwork() for day in viable[1:4]],
-                              "possible_days":len(viable)})
+                              "viable_days":[day.paperwork() for day in viable],"possible_days":len(viable)})
         else:
             others.append({"id":option["id"],"title":option["title"],"reason":fault})
     return qualified,others
